@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B-COSG</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/feather-icons"></script>
+<style>
+  .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.8s ease; }
+  .fade-in.show { opacity: 1; transform: translateY(0); }
+  .inicio-bg { position: relative; height: 500px; overflow: hidden; background: linear-gradient(to right, #1e3a8a, #3b82f6); }
+  .inicio-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1s ease-in-out; }
+  .inicio-slide.active { opacity: 1; }
+  .inicio-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.35); }
+  .inicio-content { position: relative; z-index: 10; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center; padding: 0 1rem; }
+  .card-hover:hover { transform: translateY(-5px) scale(1.05); transition: all 0.3s ease; }
+  .social-btns { position: fixed; top: 50%; right: 0; display: flex; flex-direction: column; gap: 0.5rem; transform: translateY(-50%); }
+  .social-btns a { display: block; padding: 0.5rem 0.75rem; background: #3b82f6; color: white; border-radius: 0.5rem 0 0 0.5rem; text-align: center; transition: background 0.3s ease; }
+  .social-btns a:hover { background: #1e3a8a; }
+  .piramide div { cursor: pointer; transition: transform 0.3s; }
+  .piramide div:hover { transform: scale(1.05); }
+</style>
+</head>
+<body class="bg-gradient-to-b from-blue-100 to-blue-50 text-gray-800 font-sans scroll-smooth">
+
+<!-- Botones redes sociales -->
+<div class="social-btns">
+  <a href="#" title="Facebook">Fb</a>
+  <a href="#" title="Instagram">Ig</a>
+</div>
+
+<!-- Navbar -->
+<nav class="border-b border-gray-300 bg-white/80 backdrop-blur sticky top-0 z-50 shadow">
+  <div class="mx-auto max-w-6xl px-4 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-blue-600 text-white font-bold flex items-center justify-center rounded">B</div>
+      <div class="text-lg font-bold text-blue-800">B-COSG</div>
+    </div>
+    <div class="hidden md:flex gap-6 text-blue-700">
+      <a href="#inicio" class="hover:text-blue-900">Inicio</a>
+      <a href="#sobre-nosotros" class="hover:text-blue-900">Sobre Nosotros</a>
+      <a href="#servicios" class="hover:text-blue-900">Servicios</a>
+      <a href="#testimonios" class="hover:text-blue-900">Testimonios</a>
+      <a href="#portafolio" class="hover:text-blue-900">Portafolio</a>
+      <a href="#conocenos" class="hover:text-blue-900">Conócenos</a>
+      <a href="#contacto-completo" class="hover:text-blue-900">Contacto</a>
+    </div>
+    <button id="menu-btn" class="md:hidden focus:outline-none text-blue-700">☰</button>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
+    <a href="#inicio" class="block py-2 hover:text-blue-900">Inicio</a>
+    <a href="#sobre-nosotros" class="block py-2 hover:text-blue-900">Sobre Nosotros</a>
+    <a href="#servicios" class="block py-2 hover:text-blue-900">Servicios</a>
+    <a href="#testimonios" class="block py-2 hover:text-blue-900">Testimonios</a>
+    <a href="#portafolio" class="block py-2 hover:text-blue-900">Portafolio</a>
+    <a href="#conocenos" class="block py-2 hover:text-blue-900">Conócenos</a>
+    <a href="#contacto-completo" class="block py-2 hover:text-blue-900">Contacto</a>
+  </div>
+</nav>
+
+<!-- Sección Inicio -->
+<section id="inicio" class="inicio-bg">
+  <div class="inicio-slide active" style="background-image: url('foto1.jpg');"></div>
+  <div class="inicio-slide" style="background-image: url('foto2.jpg');"></div>
+  <div class="inicio-slide" style="background-image: url('foto3.jpg');"></div>
+  <div class="inicio-slide" style="background-image: url('foto4.jpg');"></div>
+  <div class="inicio-slide" style="background-image: url('foto5.jpg');"></div>
+  <div class="inicio-slide" style="background-image: url('foto6.jpg');"></div>
+  <div class="inicio-overlay"></div>
+  <div class="inicio-content">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4 fade-in">Bienvenido a B-COSG</h1>
+    <p class="text-lg md:text-xl fade-in">Soluciones rápidas y profesionales para tu industria</p>
+    <p class="mt-4 text-blue-200 italic fade-in">"Si quieres que algo suceda, tú debes hacer que suceda"</p>
+  </div>
+</section>
+
+<!-- Sobre Nosotros -->
+<section id="sobre-nosotros" class="px-4 py-16 max-w-5xl mx-auto rounded-xl mt-8 bg-gradient-to-r from-blue-200 via-blue-100 to-blue-200 fade-in shadow-lg">
+  <h2 class="text-2xl font-bold mb-4 text-center text-blue-900">Sobre Nosotros</h2>
+  <p class="text-gray-800 text-center max-w-3xl mx-auto">
+    B-COSG es una empresa especializada en soluciones industriales, ofreciendo servicios de mecánica, soldadura, torno y diseño de estructuras. Contamos con personal altamente calificado y certificado por INTECAP. Atendemos proyectos grandes o pequeños y también realizamos trabajos de herrería.
+  </p>
+</section>
+
+<!-- Servicios -->
+<section id="servicios" class="px-4 py-16 max-w-6xl mx-auto fade-in">
+  <h2 class="text-2xl font-bold mb-8 text-center text-blue-800">Nuestros Servicios</h2>
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="bg-white rounded-xl shadow p-6 text-center card-hover">
+      <i data-feather="zap" class="w-8 h-8 mx-auto mb-3 text-blue-600"></i>
+      <h3 class="font-semibold mb-2">Soldadura Industrial</h3>
+      <p class="text-gray-600">Realizamos todo tipo de soldadura profesional con máxima precisión y seguridad.</p>
+    </div>
+    <div class="bg-white rounded-xl shadow p-6 text-center card-hover">
+      <i data-feather="tool" class="w-8 h-8 mx-auto mb-3 text-blue-600"></i>
+      <h3 class="font-semibold mb-2">Mecánica</h3>
+      <p class="text-gray-600">Mantenimiento y reparación de maquinaria industrial y componentes mecánicos.</p>
+    </div>
+    <div class="bg-white rounded-xl shadow p-6 text-center card-hover">
+      <i data-feather="settings" class="w-8 h-8 mx-auto mb-3 text-blue-600"></i>
+      <h3 class="font-semibold mb-2">Torno & Diseño</h3>
+      <p class="text-gray-600">Fabricación de piezas a medida y diseño de estructuras metálicas según tus necesidades.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonios -->
+<section id="testimonios" class="px-4 py-16 max-w-5xl mx-auto rounded-xl mt-8 fade-in">
+  <h2 class="text-2xl font-bold mb-8 text-center text-blue-800">Testimonios</h2>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="bg-white p-6 rounded-xl shadow card-hover">
+      <p class="text-gray-700 mb-2">“Excelente servicio, rápido y profesional. Recomiendo B-COSG al 100%.”</p>
+      <p class="font-semibold text-blue-700">– Juan Pérez</p>
+    </div>
+    <div class="bg-white p-6 rounded-xl shadow card-hover">
+      <p class="text-gray-700 mb-2">“Calidad y confianza en cada proyecto. Muy satisfechos con el trabajo realizado.”</p>
+      <p class="font-semibold text-blue-700">– María López</p>
+    </div>
+  </div>
+</section>
+
+<!-- Portafolio -->
+<section id="portafolio" class="px-4 py-16 max-w-6xl mx-auto fade-in">
+  <h2 class="text-2xl font-bold mb-8 text-center text-blue-800">Portafolio de Trabajos</h2>
+  <div class="max-w-3xl mx-auto text-center">
+    <div class="overflow-hidden rounded-xl shadow-lg">
+      <img id="trabajo-img" src="trabajo1.jpg" class="w-full h-72 md:h-96 lg:h-104 object-contain" alt="Trabajo Realizado">
+    </div>
+    <div class="flex justify-center gap-4 mt-4">
+      <button id="prev-trabajo" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Anterior</button>
+      <button id="next-trabajo" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Siguiente</button>
+    </div>
+  </div>
+</section>
+
+<!-- Video -->
+<section id="video" class="px-4 py-16 max-w-6xl mx-auto fade-in">
+  <h2 class="text-2xl font-bold mb-6 text-center text-blue-800">Nuestro Video</h2>
+  <div class="flex justify-center">
+    <video controls class="rounded-xl shadow-lg max-w-full">
+      <source src="video.mp4" type="video/mp4">
+      Tu navegador no soporta video.
+    </video>
+  </div>
+</section>
+
+<!-- Conócenos / Pirámide -->
+<section id="conocenos" class="px-4 py-16 max-w-5xl mx-auto fade-in">
+  <h2 class="text-2xl font-bold mb-8 text-center text-blue-800">Conócenos</h2>
+  <div class="piramide flex flex-col items-center gap-4">
+    <!-- Nivel 1 -->
+    <div data-info="Mecánico industrial, con especialización en molinos de caña y lubricación, más de 5 años de trayectoria." class="bg-blue-700 text-white px-6 py-3 rounded">Mardoqueo Ordóñez</div>
+    <!-- Nivel 2 -->
+    <div class="flex gap-4">
+      <div data-info="Soldador industrial, manejo de soldadura por electrodo revestido, MIG MAG, TIG y capacidad de montaje y diseño de estructuras, más de 3 años de experiencia." class="bg-blue-700 text-white px-4 py-2 rounded">Omar Bello</div>
+      <div data-info="Tornero profesional con habilidades en maquinado de todo tipo de piezas, más de 3 años de experiencia." class="bg-blue-700 text-white px-4 py-2 rounded">Melvin Gomez</div>
+    </div>
+    <!-- Nivel 3 -->
+    <div data-info="Mecánico con especialización en calderas, bombas y motores, más de 2 años de experiencia." class="bg-blue-700 text-white px-5 py-2 rounded">Anderson Saquil</div>
+    <!-- Nivel 4 -->
+    <div data-info="Técnico en soldadura industrial, manejo de procesos de soldadura electrodo revestido, MIG MAG y soldaduras automatizadas como arco sumergido y micro alambre automatizado." class="bg-blue-700 text-white px-6 py-3 rounded">Edgar Cahuil</div>
+  </div>
+</section>
+
+<!-- Contacto Completo -->
+<section id="contacto-completo" class="px-4 py-16 max-w-5xl mx-auto rounded-xl mt-8 bg-white shadow fade-in">
+  <h2 class="text-2xl font-bold mb-6 text-center text-blue-800">Contáctanos</h2>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="space-y-2">
+      <p><strong>Dirección:</strong> 1ra calle, 1ra avenida, Colonia 8 de Febrero, Santa Lucía Cotzumalguapa</p>
+      <p><strong>Teléfono:</strong> +502 4735 6593</p>
+      <p><strong>Email:</strong> contacto@bcosg.com</p>
+      <p><strong>Redes Sociales:</strong> 
+        <a href="#" class="text-blue-500 hover:underline">Facebook</a>, 
+        <a href="#" class="text-blue-500 hover:underline">Instagram</a>
+      </p>
+    </div>
+    <div>
+      <form id="whatsapp-form" class="space-y-4">
+        <input id="nombre" type="text" placeholder="Tu nombre" class="w-full p-3 rounded border border-gray-300" required>
+        <textarea id="mensaje" rows="4" placeholder="Tu mensaje" class="w-full p-3 rounded border border-gray-300" required></textarea>
+        <button type="submit" class="bg-blue-500 text-white px-5 py-3 rounded hover:bg-blue-600">Enviar por WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ChatBot -->
+<div id="chatbot" class="fixed bottom-4 right-4 z-50">
+  <button id="chat-toggle" class="bg-blue-500 px-4 py-2 rounded-full text-white shadow-lg">💬</button>
+  <div id="chat-window" class="hidden w-72 bg-white border border-gray-300 rounded-xl p-4 mt-2 shadow-lg">
+    <div id="chat-messages" class="space-y-2 mb-2 text-sm">
+      <div class="chat-message show">Hola 👋, soy tu asistente virtual. Elige una pregunta o escríbeme.</div>
+    </div>
+    <div class="flex flex-col gap-2">
+      <button class="chat-btn bg-gray-100 hover:bg-gray-200 p-2 rounded text-left" data-msg="¿Cuál es el horario?">¿Cuál es el horario?</button>
+      <button class="chat-btn bg-gray-100 hover:bg-gray-200 p-2 rounded text-left" data-msg="¿Dónde están ubicados?">¿Dónde están ubicados?</button>
+      <button class="chat-btn bg-gray-100 hover:bg-gray-200 p-2 rounded text-left" data-msg="¿Qué servicios ofrecen?">¿Qué servicios ofrecen?</button>
+    </div>
+  </div>
+</div>
+
+<!-- Marca oculta -->
+<span class="fixed bottom-1 right-1 text-xs text-gray-400">Edgar Cahuil</span>
+
+<script>
+  feather.replace();
+
+  // Menú móvil
+  document.getElementById("menu-btn").addEventListener("click", () => {
+    document.getElementById("mobile-menu").classList.toggle("hidden");
+  });
+
+  // Fade-in al hacer scroll
+  const faders = document.querySelectorAll('.fade-in');
+  const appearOptions = { threshold: 0.2 };
+  const appearOnScroll = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, appearOptions);
+  faders.forEach(fader => appearOnScroll.observe(fader));
+
+  // WhatsApp Form
+  document.getElementById("whatsapp-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    const nombre = document.getElementById("nombre").value;
+    const mensaje = document.getElementById("mensaje").value;
+    const texto = encodeURIComponent(`Hola, soy ${nombre}. ${mensaje}`);
+    window.open(`https://wa.me/50247356593?text=${texto}`, "_blank");
+  });
+
+  // ChatBot
+  const chatWindow = document.getElementById("chat-window");
+  const chatToggle = document.getElementById("chat-toggle");
+  const chatMessages = document.getElementById("chat-messages");
+  chatToggle.addEventListener("click", () => { chatWindow.classList.toggle("hidden"); });
+  const respuestas = {
+    "¿Cuál es el horario?": "Atendemos de domingos de 5:00 AM a 12 AM.",
+    "¿Dónde están ubicados?": "Estamos en 1ra calle, 1ra avenida, Colonia 8 de Febrero, Santa Lucía Cotzumalguapa.",
+    "¿Qué servicios ofrecen?": "Servicios de soldadura, mecánica, torno y diseño de estructuras."
+  };
+  document.querySelectorAll(".chat-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const pregunta = btn.getAttribute("data-msg");
+      const qDiv = document.createElement("div");
+      qDiv.textContent = "Tú: " + pregunta;
+      qDiv.className = "chat-message show font-semibold";
+      chatMessages.appendChild(qDiv);
+      setTimeout(() => {
+        const rDiv = document.createElement("div");
+        rDiv.textContent = "Asistente: " + respuestas[pregunta];
+        rDiv.className = "chat-message show";
+        chatMessages.appendChild(rDiv);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+      }, 400);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    });
+  });
+
+  // Carrusel de inicio
+  const slides = document.querySelectorAll('.inicio-slide');
+  let currentSlide = 0;
+  setInterval(() => {
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add('active');
+  }, 5000);
+
+  // Portafolio
+  const trabajos = ['trabajo1.jpg','trabajo2.jpg','trabajo3.jpg','trabajo4.jpg','trabajo5.jpg','trabajo6.jpg','trabajo7.jpg','trabajo8.jpg','trabajo9.jpg'];
+  let currentTrabajo = 0;
+  const imgTrabajo = document.getElementById('trabajo-img');
+  document.getElementById('next-trabajo').addEventListener('click', ()=>{
+    currentTrabajo = (currentTrabajo + 1) % trabajos.length;
+    imgTrabajo.src = trabajos[currentTrabajo];
+  });
+  document.getElementById('prev-trabajo').addEventListener('click', ()=>{
+    currentTrabajo = (currentTrabajo - 1 + trabajos.length) % trabajos.length;
+    imgTrabajo.src = trabajos[currentTrabajo];
+  });
+
+  // Pirámide interactiva
+  document.querySelectorAll('.piramide div').forEach(persona=>{
+    persona.addEventListener('click', ()=>{
+      alert(persona.textContent + "\n" + persona.getAttribute('data-info'));
+    });
+  });
+</script>
+
+</body>
+</html>
